@@ -1,6 +1,6 @@
 // Name        : dz_1_6_4_big_fibonachi.cpp
 // Author      : dim
-// Version     : 1.1.1
+// Version     : 1.3.1
 // Copyright   : Your copyright notice
 // Description : Fibonachi function.cpp C++, Ansi-style
 //============================================================================
@@ -8,24 +8,38 @@
 #include <iostream>
 
 int main() {
-    int number;
+    int value;
     std::cout << "Введите число: ";
-    std::cin >> number;
+    std::cin >> value;
+
 
     long long first = 0;
     long long second = 1;
 
     std::cout << "Числа Фибоначчи: \n";
 
-    std::cout << "\033[32;40m" << first << " \n";
-    std::cout << second << "\n";
+    if (value == 1)
+		{
+        std::cout << "\033[32;40m" << first << " \n";
+		}
 
-    for (int i = 2; i < number; i++) {
-        long long next = first + second;
+    if (value >= 2)
+		{
+        std::cout << "\033[32;40m" << first << " \n";
+        std::cout << second << " \n";
+		}
+
+
+    for (int i = 3; i <= value; i++)
+    {
+
+    	long long next = first + second;
         std::cout << next << "\n";
         first = second;
         second = next;
     }
+
+
 
     std::cout << "\033[0m" << std::endl;
 
